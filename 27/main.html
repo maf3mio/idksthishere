@@ -198,6 +198,67 @@
   <p class="gnext">ГОРТАЙ ВГОРУ &#9650;</p>
 </template>
 
+<template id="poemTpl">
+  <h2 class="gh">ВІРШИК</h2>
+  <p class="gt">Тобі двадцятий вже минало.<br>
+Не п'єш ти пиво за кутком.<br>
+Чи то Іванченко співала,<br>
+Чи то дай Бог Калько було.<br><br>
+
+І в раз так любо, любо стало,<br>
+Як ти побачила її... <br><br>
+
+Уже і пара закінчилась,<br>
+А ти все ждеш її і ждеш.<br>
+Не знаєш, чи чекає тебе вже,<br>
+Чи вже забула за тебе...<br><br>
+
+Вона, здається, веселилась!<br>
+І Юля тут як тут була!<br><br>
+
+Але недовго щастя длилось,<br>
+Недовго ти тут велелилась...<br>
+Затягнуло, закінчилось<br>
+Й на перездачу ти явилась.<br><br>
+
+І мов прокинулась від неї<br>
+А в списочок тебе внесла.<br>
+Та навіть люба твоя мила<br>
+Не помогла тобі ніяк...<br>
+
+І поглянýла ти на неї — <br>
+А це вже більше не вона.<br>
+І подивилась ти на Юлю —<br>
+А це не Юля вже три дня...<br><br>
+
+І хлинули сльози,<br>
+Тяжкі сльози!.. А Щербина,<br>
+При самій дорозі,<br>
+Недалеко розмовляла із Таран.<br>
+Вона казала, як пройшло все,<br>
+А та казала: «Так», їй: «Так».<br><br>
+
+І враз почули твої сльози,<br>
+Та не вони — Любчéнко милий.<br>
+Прийшов він, привітав тебе,<br>
+І передав: «Пролог чека». <br><br>
+
+Й неначе сонце засіяло,<br>
+Неначе Кáлько вже сама<br>
+Сама-однісінька вона...<br>
+А може вже і не сама.<br>
+
+Бридня!.. А й досі як згадаю,<br>
+Той погляд Тохі вдалині.<br>
+Чому не він, а ти була там?<br>
+Чому її обрала ти тоді?<br>
+Нічого в світі ти б не знала<br>,
+Не знала б ти як їх звести.<br>
+Не помогли вони тобі..<br>
+Тому й прокляла їх у мить.</p>
+  <p class="gnext">ГОРТАЙ ВГОРУ &#9650;</p>
+</template>
+
 <script>
 /* =========================================================
    НАЛАШТУВАННЯ: відео лежать в одній папці з index.html.
@@ -211,7 +272,7 @@ var VIDEOS = [
   "video21.mp4", "video22.mp4", "video23.mp4", "video24.mp4", "video25.mp4", 
   "video26.mp4", "video27.mp4", "video28.mp4", "video29.mp4", "video30.mp4",
   "video31.mp4", "video32.mp4", "video33.mp4", "video34.mp4", "video35.mp4",
-  "video36.mp4",
+  "video36.mp4", "video37.mp4", 
 ];
 
 /* ---------- піксель-арт ---------- */
@@ -405,8 +466,10 @@ function buildFeed() {
   }
   var greet = document.getElementById("greetTpl").innerHTML;
   html += '<section class="slide over" data-i="' + total + '"><div class="card greet"><div class="screen">' + greet + '</div></div></section>';
+  var poem = document.getElementById("poemTpl").innerHTML;
+  html += '<section class="slide over" data-i="' + (total + 1) + '"><div class="card greet"><div class="screen">' + poem + '</div></div></section>';
   var inv = sprite(INVADER, { X: "#fff" }, 10);
-  html += '<section class="slide over" data-i="' + (total + 1) + '"><div class="card"><div class="screen">' +
+  html += '<section class="slide over" data-i="' + (total + 2) + '"><div class="card"><div class="screen">' +
           '<div class="big">GAME</div><div class="inv">' + inv + '</div><div class="big">OVER</div>' +
           '<div class="row"><button class="btn sm" id="againBtn">ЗАНОВО</button><button class="btn sm alt" id="exitBtn">ВИХІД</button></div>' +
           '</div></div></section>';
@@ -431,7 +494,7 @@ function markDone(idx) {
   if (done[idx]) { return; }
   done[idx] = true;
   var reach = idx + 1;
-  if (idx === total - 1) { reach = total + 1; }
+  if (idx === total - 1) { reach = total + 2; }
   if (reach > shown) { shown = reach; }
   applyLocks();
   if (idx === current) { updateHint(idx); }
@@ -520,7 +583,9 @@ var io = new IntersectionObserver(function (entries) {
         slide.classList.remove("paused");
         playSlide(slide);
       } else {
-        levelEl.textContent = (idx === total) ? "WIN!" : "END";
+        if (idx === total) { levelEl.textContent = "WIN!"; }
+        else if (idx === total + 1) { levelEl.textContent = "BONUS"; }
+        else { levelEl.textContent = "END"; }
       }
       updateHint(idx);
     } else if (v) {
